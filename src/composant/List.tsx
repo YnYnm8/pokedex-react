@@ -6,9 +6,12 @@ type PokemonAPI = {
     name: string;
     sprite: string
 };
+type ListProps = {
+  onSelectPokemon: (id: number) => void;
+};
 
 
-export default function List() {
+export default function List({onSelectPokemon}:ListProps) {
     const [allPokemons, setAllpokemons] = useState<PokemonAPI[]>([]);
 
     useEffect(() => {
@@ -30,6 +33,8 @@ export default function List() {
                     id={pokemon.id}
                     name={pokemon.name}
                     sprite={pokemon.sprite}
+                    onClick={() => onSelectPokemon(pokemon.id)}
+                    
                 />
 
             ))}
